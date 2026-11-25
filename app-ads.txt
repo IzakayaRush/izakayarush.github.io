@@ -1,3 +1,1 @@
-# app-ads.txt placeholder
-# After the AppLovin account is created, paste the lines from Account > General > App-ads.txt Info here.
-# Until then, leave only comment lines (lines starting with #).
+google.com, pub-9332057903468169, DIRECT, f08c47fec0942fa0
