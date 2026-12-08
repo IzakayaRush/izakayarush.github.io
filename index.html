@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Izakaya Rush! | 居酒屋バイトゲーム公式サイト</title>
 <meta name="description" content="Izakaya Rush! は、居酒屋のアルバイトになって料理を作り、お客さんに届けるゲームです。">
 <meta property="og:type" content="website">
@@ -12,70 +12,128 @@
 <meta property="og:image:width" content="941">
 <meta property="og:image:height" content="494">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="top.css">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
-<header class="site"><div class="wrap">
-<a class="brand" href="./">Izakaya <span>Rush!</span></a>
-<nav aria-label="メインメニュー">
-<a href="./" aria-current="page">ホーム</a>
-<a href="./support/">サポート</a>
-<a href="./privacy/">プライバシーポリシー</a>
-<a href="./terms/">利用規約</a>
-<a href="./en/">English</a>
-</nav></div></header>
-<main id="main" class="wrap">
-<section class="hero hero-img">
-<div class="hero-art"><img src="images/hero.webp" width="941" height="1672" alt="Izakaya Rush! のキービジュアル。居酒屋で、焼き鳥を手に笑う店員と、料理を運ぶ仲間たち。テーブルには焼き鳥・からあげ・だし巻き・ビール"></div>
-<div class="hero-text">
-<p class="label">OFFICIAL WEBSITE</p>
-<h1>Izakaya <span>Rush!</span></h1>
-<p class="lead">居酒屋のアルバイトゲーム</p>
-<p class="status">iPhone向け予定・開発中 / 基本プレイ無料予定 / 広告あり</p>
-<p><a class="btn" href="#game">ゲーム紹介を見る</a></p>
+
+<!-- のれん:開いたら消える。タップですぐ開く -->
+<div id="noren" aria-hidden="true">
+  <div class="noren-rod"></div>
+  <div class="noren-cloth">
+    <div class="flap"><span>居</span></div>
+    <div class="flap"><span>酒</span></div>
+    <div class="flap"><span>屋</span></div>
+    <div class="flap"><span>R</span></div>
+  </div>
+  <p class="noren-hint">タップしてのれんをくぐる</p>
 </div>
-</section>
-<section id="game">
-<p class="label">01 THE GAME</p>
-<h2>料理を作って、お客さんへ</h2>
-<p>注文を聞いて、料理をミニゲームで作り、お客さんのテーブルへ届けます。お店が忙しくなるほど、手際が大切になります。</p>
-</section>
-<section>
-<p class="label">02 COOKING</p>
-<h2>たくさんの料理とミニゲーム</h2>
-<div class="grid">
-<div class="card"><h3>ドリンク</h3><p>ビールやハイボールを、注ぐ量やタイミングを見て仕上げます。</p></div>
-<div class="card"><h3>焼き物・揚げ物</h3><p>焼き鳥やからあげなどを、焼き加減を見ながら作ります。</p></div>
-<div class="card"><h3>一品料理</h3><p>枝豆、お刺身、だし巻きなど、料理ごとに違う操作で作ります。</p></div>
-</div>
-</section>
-<section>
-<p class="label">03 YOUR SHOP</p>
-<h2>お店と仲間を育てる</h2>
-<ul>
-<li>お店の設備を強化して、たくさんのお客さんに対応</li>
-<li>アルバイト仲間(ペット)が、食器洗いなどを手伝ってくれる</li>
-<li>衣装を着せかえて、自分だけの店員に</li>
-</ul>
-</section>
-<section id="release">
-<p class="label">RELEASE INFORMATION</p>
-<h2>配信について</h2>
-<dl class="info">
-<dt>タイトル</dt><dd>Izakaya Rush!</dd>
-<dt>ジャンル</dt><dd>お店経営・ミニゲーム</dd>
-<dt>対応端末</dt><dd>iPhone(予定)</dd>
-<dt>料金</dt><dd>基本プレイ無料予定(広告・アプリ内課金あり)</dd>
-<dt>配信時期</dt><dd>未定</dd>
-</dl>
-<p class="muted">開発中のため、内容は変わることがあります。ご質問は<a href="support/">サポート</a>へ。</p>
-</section>
+
+<header class="top">
+  <a class="brand" href="./">Izakaya <span>Rush!</span></a>
+  <nav aria-label="メインメニュー">
+    <a href="./" aria-current="page">ホーム</a>
+    <a href="support/">サポート</a>
+    <a href="privacy/">プライバシー</a>
+    <a href="terms/">利用規約</a>
+    <a href="en/">English</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="lantern left" aria-hidden="true"><b>酒</b></div>
+    <div class="lantern right" aria-hidden="true"><b>飯</b></div>
+    <p class="soon">近日配信予定</p>
+    <h1>Izakaya <span>Rush!</span></h1>
+    <p class="lead">いらっしゃい! 今日からあなたも、居酒屋のアルバイト。</p>
+    <img class="key" src="images/hero.webp" width="941" height="1672" alt="Izakaya Rush! のキービジュアル。居酒屋で、焼き鳥を手に笑う店員と、料理を運ぶ仲間たち">
+    <p class="meta">iPhone 向け / 基本プレイ無料(広告・アプリ内課金あり)</p>
+    <p class="btns"><a class="btn" href="#menu">お品書きを見る</a><a class="btn ghost" href="#beer">ビールを注いでみる</a></p>
+  </section>
+
+  <section id="menu" class="board">
+    <h2>お品書き</h2>
+    <p class="sub">木札をタップすると、作る様子が流れます。</p>
+    <ul class="tags">
+      <li><button data-dish="beer">生ビール</button></li>
+      <li><button data-dish="yakitori">焼き鳥</button></li>
+      <li><button data-dish="karaage">からあげ</button></li>
+      <li><button data-dish="takoyaki">たこ焼き</button></li>
+      <li><button data-dish="gyoza">餃子</button></li>
+      <li><button data-dish="sashimi">お刺身</button></li>
+      <li><button data-dish="edamame">枝豆</button></li>
+      <li><button data-dish="onigiri">おにぎり</button></li>
+    </ul>
+    <figure class="stage">
+      <div class="screen">
+        <video id="dishVideo" muted playsinline preload="none"></video>
+        <p id="dishIdle">▲ 食べたいものを選んでね</p>
+      </div>
+      <figcaption id="dishText">料理ごとに、ちがう手さばきのミニゲーム。</figcaption>
+    </figure>
+  </section>
+
+  <section id="beer" class="counter">
+    <h2>腕だめし:生ビール</h2>
+    <p class="sub">ビール 7:泡 3 の黄金比をねらえ!<small>(ホームページだけのお遊びです。ゲーム内の操作とは少しちがいます)</small></p>
+    <div class="pour">
+      <div class="server" aria-hidden="true"><div class="tap" id="tap"></div><div class="stream" id="stream"></div></div>
+      <div class="mug" role="img" aria-label="ビールのジョッキ">
+        <div class="glass">
+          <div class="liquid" id="liquid"></div>
+          <div class="foam" id="foam"></div>
+          <div class="mark"><span>7</span></div>
+        </div>
+        <div class="handle"></div>
+      </div>
+    </div>
+    <p id="beerMsg" class="msg" aria-live="polite">ボタンを押しているあいだ、ビールが注がれます。</p>
+    <button id="pourBtn" class="btn big" type="button">押してビールを注ぐ</button>
+    <div id="beerResult" class="result" hidden>
+      <p class="score"><span id="score">0</span>点</p>
+      <p id="rank"></p>
+      <p id="detail" class="muted"></p>
+      <p class="btns"><button id="again" class="btn" type="button">もう一杯</button><button id="share" class="btn ghost" type="button">結果をコピー</button></p>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <h2>お店の様子</h2>
+    <div class="shots">
+      <img src="shots/01_play.jpg" loading="lazy" alt="営業中の画面">
+      <img src="shots/02_cooking.jpg" loading="lazy" alt="料理を作る画面">
+      <img src="shots/03_stages.jpg" loading="lazy" alt="ステージを選ぶ画面">
+      <img src="shots/04_multi.jpg" loading="lazy" alt="マルチプレイの紹介">
+      <img src="shots/05_helpers.jpg" loading="lazy" alt="アルバイト仲間の紹介">
+      <img src="shots/06_foods.jpg" loading="lazy" alt="料理コレクションの画面">
+    </div>
+    <p class="sub">横にスライドできます →</p>
+    <div class="feats">
+      <div><h3>ステージクエスト</h3><p>お客さんの注文をさばいて、星を集めよう。</p></div>
+      <div><h3>タイムアタック</h3><p>限られた時間で、どこまで提供できるか挑戦。</p></div>
+      <div><h3>マルチプレイ</h3><p>友だちと一緒にお店を回そう。</p></div>
+    </div>
+  </section>
+
+  <section class="release">
+    <h2>配信について</h2>
+    <dl>
+      <dt>タイトル</dt><dd>Izakaya Rush!</dd>
+      <dt>ジャンル</dt><dd>お店経営・ミニゲーム</dd>
+      <dt>対応端末</dt><dd>iPhone</dd>
+      <dt>料金</dt><dd>基本プレイ無料(広告・アプリ内課金あり)</dd>
+      <dt>配信時期</dt><dd>近日配信予定</dd>
+    </dl>
+    <p class="cta">続きはアプリで!</p>
+  </section>
 </main>
-<footer class="site"><div class="wrap">
-<p><a href="./">ホーム</a> / <a href="./support/">サポート</a> / <a href="./privacy/">プライバシーポリシー</a> / <a href="./terms/">利用規約</a> / <a href="mailto:rushizakaya628@gmail.com">お問い合わせ</a></p>
-<p>居酒屋のアルバイトゲーム</p>
-<p>© 2026 Izakaya Rush! 開発: Souta Kurita</p>
-</div></footer>
+
+<footer>
+  <p><a href="./">ホーム</a> / <a href="support/">サポート</a> / <a href="privacy/">プライバシーポリシー</a> / <a href="terms/">利用規約</a> / <a href="mailto:rushizakaya628@gmail.com">お問い合わせ</a></p>
+  <p>© 2026 Izakaya Rush! 開発: Souta Kurita</p>
+</footer>
+
+<script src="top.js"></script>
 </body>
 </html>

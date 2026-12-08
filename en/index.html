@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Izakaya Rush! | Official site</title>
 <meta name="description" content="Izakaya Rush! is a game where you work part-time at a Japanese izakaya, cooking dishes and serving customers.">
 <meta property="og:type" content="website">
@@ -12,48 +12,127 @@
 <meta property="og:image:width" content="941">
 <meta property="og:image:height" content="494">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../top.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="wrap">
-<a class="brand" href="./">Izakaya <span>Rush!</span></a>
-<nav aria-label="Main menu">
-<a href="./" aria-current="page">Home</a>
-<a href="support/">Support</a>
-<a href="privacy/">Privacy Policy</a>
-<a href="terms/">Terms</a>
-<a href="../">日本語</a>
-</nav></div></header>
-<main id="main" class="wrap">
-<section class="hero hero-img">
-<div class="hero-art"><img src="../images/hero.webp" width="941" height="1672" alt="Key visual of Izakaya Rush!: a smiling izakaya worker holding a yakitori skewer, with coworkers serving dishes. Yakitori, fried chicken, rolled omelet and beer on the counter"></div>
-<div class="hero-text">
-<p class="label">OFFICIAL WEBSITE</p>
-<h1>Izakaya <span>Rush!</span></h1>
-<p class="lead">A part-time izakaya job game</p>
-<p class="status">Planned for iPhone / In development / Free to play (planned) / Contains ads</p>
+
+<div id="noren" aria-hidden="true">
+  <div class="noren-rod"></div>
+  <div class="noren-cloth">
+    <div class="flap"><span>居</span></div>
+    <div class="flap"><span>酒</span></div>
+    <div class="flap"><span>屋</span></div>
+    <div class="flap"><span>R</span></div>
+  </div>
+  <p class="noren-hint">Tap to step inside</p>
 </div>
-</section>
-<h2>The game</h2>
-<p>Take orders, cook dishes through quick mini-games, and serve your customers. The busier the shop gets, the more your timing matters.</p>
-<div class="grid">
-<div class="card"><h3>Drinks</h3><p>Pour beer and highballs with the right amount and timing.</p></div>
-<div class="card"><h3>Grilled &amp; fried</h3><p>Cook yakitori, fried chicken and more at the right doneness.</p></div>
-<div class="card"><h3>Side dishes</h3><p>Edamame, sashimi, rolled omelet and more, each with its own controls.</p></div>
-</div>
-<h2>Release information</h2>
-<dl class="info">
-<dt>Title</dt><dd>Izakaya Rush!</dd>
-<dt>Genre</dt><dd>Shop management / mini-games</dd>
-<dt>Platform</dt><dd>iPhone (planned)</dd>
-<dt>Price</dt><dd>Free to play (planned), with ads and in-app purchases.</dd>
-<dt>Release</dt><dd>Not decided</dd>
-</dl>
+
+<header class="top">
+  <a class="brand" href="./">Izakaya <span>Rush!</span></a>
+  <nav aria-label="Main menu">
+    <a href="./" aria-current="page">Home</a>
+    <a href="support/">Support</a>
+    <a href="privacy/">Privacy</a>
+    <a href="terms/">Terms</a>
+    <a href="../">日本語</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="lantern left" aria-hidden="true"><b>酒</b></div>
+    <div class="lantern right" aria-hidden="true"><b>飯</b></div>
+    <p class="soon">Coming soon</p>
+    <h1>Izakaya <span>Rush!</span></h1>
+    <p class="lead">Welcome! From today, you work at an izakaya.</p>
+    <img class="key" src="../images/hero.webp" width="941" height="1672" alt="Key visual of Izakaya Rush!: a smiling izakaya worker holding a yakitori skewer, with coworkers serving dishes">
+    <p class="meta">For iPhone / Free to play (with ads and in-app purchases)</p>
+    <p class="btns"><a class="btn" href="#menu">See the menu</a><a class="btn ghost" href="#beer">Pour a beer</a></p>
+  </section>
+
+  <section id="menu" class="board">
+    <h2>MENU</h2>
+    <p class="sub">Tap a wooden tag to watch the dish being made.</p>
+    <ul class="tags">
+      <li><button data-dish="beer">生ビール<small>Beer</small></button></li>
+      <li><button data-dish="yakitori">焼き鳥<small>Yakitori</small></button></li>
+      <li><button data-dish="karaage">からあげ<small>Chicken</small></button></li>
+      <li><button data-dish="takoyaki">たこ焼き<small>Takoyaki</small></button></li>
+      <li><button data-dish="gyoza">餃子<small>Gyoza</small></button></li>
+      <li><button data-dish="sashimi">お刺身<small>Sashimi</small></button></li>
+      <li><button data-dish="edamame">枝豆<small>Edamame</small></button></li>
+      <li><button data-dish="onigiri">おにぎり<small>Rice ball</small></button></li>
+    </ul>
+    <figure class="stage">
+      <div class="screen">
+        <video id="dishVideo" muted playsinline preload="none"></video>
+        <p id="dishIdle">▲ Pick a dish</p>
+      </div>
+      <figcaption id="dishText">Every dish is its own mini-game.</figcaption>
+    </figure>
+  </section>
+
+  <section id="beer" class="counter">
+    <h2>BEER CHALLENGE</h2>
+    <p class="sub">Aim for the golden ratio: 7 beer, 3 foam!<small>(A website-only toy. The controls in the game are a little different.)</small></p>
+    <div class="pour">
+      <div class="server" aria-hidden="true"><div class="tap" id="tap"></div><div class="stream" id="stream"></div></div>
+      <div class="mug" role="img" aria-label="Beer mug">
+        <div class="glass">
+          <div class="liquid" id="liquid"></div>
+          <div class="foam" id="foam"></div>
+          <div class="mark"><span>7</span></div>
+        </div>
+        <div class="handle"></div>
+      </div>
+    </div>
+    <p id="beerMsg" class="msg" aria-live="polite">Beer pours while you hold the button.</p>
+    <button id="pourBtn" class="btn big" type="button">Hold to pour beer</button>
+    <div id="beerResult" class="result" hidden>
+      <p class="score"><span id="score">0</span> pts</p>
+      <p id="rank"></p>
+      <p id="detail" class="muted"></p>
+      <p class="btns"><button id="again" class="btn" type="button">One more</button><button id="share" class="btn ghost" type="button">Copy result</button></p>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <h2>INSIDE THE SHOP</h2>
+    <div class="shots">
+      <img src="../shots/en/01_play.jpg" loading="lazy" alt="Running the shop">
+      <img src="../shots/en/02_cooking.jpg" loading="lazy" alt="Cooking a dish">
+      <img src="../shots/en/03_stages.jpg" loading="lazy" alt="Choosing a stage">
+      <img src="../shots/en/04_home.jpg" loading="lazy" alt="Home screen">
+      <img src="../shots/en/05_foods.jpg" loading="lazy" alt="Dish collection">
+      <img src="../shots/en/06_gacha.jpg" loading="lazy" alt="Gacha">
+    </div>
+    <p class="sub">Swipe sideways →</p>
+    <div class="feats">
+      <div><h3>Stage Quest</h3><p>Handle the orders and collect stars.</p></div>
+      <div><h3>Time Attack</h3><p>See how much you can serve against the clock.</p></div>
+      <div><h3>Multiplayer</h3><p>Run the shop together with friends.</p></div>
+    </div>
+  </section>
+
+  <section class="release">
+    <h2>RELEASE INFO</h2>
+    <dl>
+      <dt>Title</dt><dd>Izakaya Rush!</dd>
+      <dt>Genre</dt><dd>Shop management / mini-games</dd>
+      <dt>Platform</dt><dd>iPhone</dd>
+      <dt>Price</dt><dd>Free to play, with ads and in-app purchases</dd>
+      <dt>Release</dt><dd>Coming soon</dd>
+    </dl>
+    <p class="cta">See you in the app!</p>
+  </section>
 </main>
-<footer class="site"><div class="wrap">
-<p><a href="./">Home</a> / <a href="support/">Support</a> / <a href="privacy/">Privacy Policy</a> / <a href="terms/">Terms</a> / <a href="mailto:rushizakaya628@gmail.com">Contact</a></p>
-<p>© 2026 Izakaya Rush! Developer: Souta Kurita</p>
-</div></footer>
+
+<footer>
+  <p><a href="./">Home</a> / <a href="support/">Support</a> / <a href="privacy/">Privacy Policy</a> / <a href="terms/">Terms</a> / <a href="mailto:rushizakaya628@gmail.com">Contact</a></p>
+  <p>© 2026 Izakaya Rush! Developer: Souta Kurita</p>
+</footer>
+
+<script src="../top.js"></script>
 </body>
 </html>
