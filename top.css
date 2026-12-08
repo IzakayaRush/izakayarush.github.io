@@ -40,9 +40,9 @@ h2{text-align:center;font-size:1.6rem;margin:0 0 4px;letter-spacing:.12em}
 
 /* 入口 */
 .hero{position:relative;text-align:center;padding-top:18px}
-.hero h1{font-size:clamp(2.2rem,11vw,3.4rem);margin:.1em 0;text-shadow:0 4px 0 #1a0d05}
+.hero h1{font-size:clamp(1.8rem,10.5vw,3.4rem);line-height:1.4;margin:.1em 0;text-shadow:0 4px 0 #1a0d05}
 .soon{display:inline-block;background:var(--red);border:2px solid var(--gold);border-radius:999px;padding:2px 18px;font-weight:900;margin:0}
-.lead{margin:.2em 56px .8em;font-size:1rem}
+.lead{margin:.2em 4px .8em;font-size:1rem}
 .key{display:block;width:min(100%,360px);height:auto;margin:0 auto;border-radius:16px;border:6px solid #6d4224;box-shadow:0 0 60px rgba(255,170,60,.45)}
 .meta{font-size:.85rem;opacity:.85}
 .lantern{position:absolute;top:8px;width:46px;height:62px;border-radius:50%/42%;background:radial-gradient(circle at 50% 50%,#ffb35c,#d8402c 62%,#8f2117);
@@ -133,3 +133,4 @@ main.paper{position:relative;margin:18px auto 28px;max-width:min(760px,calc(100%
 /* 英語ページの木札: 日本語の料理名の下に英語を小さく */
 .tags button small{writing-mode:horizontal-tb;position:absolute;bottom:5px;left:0;right:0;font-size:.62rem;letter-spacing:0}
 html[lang=en] .tags button{padding-bottom:14px}
+@media (max-width:360px){.hero .lantern{width:36px;height:50px;top:2px}}
