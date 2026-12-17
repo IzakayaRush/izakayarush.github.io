@@ -7,20 +7,78 @@
   var BASE = document.currentScript.src.replace(/[^\/]*$/, ''); // このファイルのある場所(英語ページからも映像を読めるように)
   function t(ja, en) { return EN ? en : ja; }
 
+  // ---- 開いたときのお知らせ(ダウンロード記念)。1回の訪問につき1回だけ出す ----
+  // 中身はページ内の #goal を写すので、数字を直すのは HTML の1か所でよい
+  function showGoalPopup() {
+    var goal = document.getElementById('goal');
+    if (!goal) return;
+    try { if (sessionStorage.getItem('goalPopup') === '1') return; sessionStorage.setItem('goalPopup', '1'); } catch (e) {}
+    function el(tag, cls, text) { var n = document.createElement(tag); n.className = cls; if (text) n.textContent = text; return n; }
+    var pop = el('div', 'popup');
+    var card = el('div', 'popup-card goal');
+    card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-modal', 'true');
+    card.setAttribute('aria-label', t('ダウンロード記念', 'Download goals'));
+    var x = el('button', 'popup-x', '×');
+    x.type = 'button';
+    x.setAttribute('aria-label', t('閉じる', 'Close'));
+    card.appendChild(x);
+    ['h2', '.sub', '.goals'].forEach(function (s) { card.appendChild(goal.querySelector(s).cloneNode(true)); });
+    card.appendChild(el('p', 'note', t('届いた分は、その後のアップデートで全員にお配りします。', 'Gifts go to all players in a later update.')));
+    var store = el('a', 'btn popup-store', t('App Store でダウンロード', 'Download on the App Store'));
+    store.href = 'https://apps.apple.com/app/id6843237343';
+    card.appendChild(store);
+    var ok = el('button', 'btn ghost', t('閉じる', 'Close'));
+    ok.type = 'button';
+    card.appendChild(ok);
+    pop.appendChild(card);
+    function close() {
+      pop.remove();
+      document.body.classList.remove('popup-open');
+      document.removeEventListener('keydown', onKey);
+    }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    x.addEventListener('click', close);
+    ok.addEventListener('click', close);
+    pop.addEventListener('click', function (e) { if (e.target === pop) close(); });
+    document.addEventListener('keydown', onKey);
+    document.body.classList.add('popup-open');
+    document.body.appendChild(pop);
+    x.focus({ preventScroll: true });
+  }
+
   // ---- のれん ----
   var noren = document.getElementById('noren');
   var seen = false;
   try { seen = sessionStorage.getItem('noren') === '1'; } catch (e) {}
   function openNoren() {
     if (noren.classList.contains('open')) return;
+    showGoalPopup(); // のれんの向こうに、先にお知らせを置いておく
     noren.classList.add('open');
     try { sessionStorage.setItem('noren', '1'); } catch (e) {}
     setTimeout(function () { noren.hidden = true; }, 1900);
   }
-  if (seen) noren.hidden = true;
+  if (seen) { noren.hidden = true; showGoalPopup(); }
   else {
     noren.addEventListener('click', openNoren);
     setTimeout(openNoren, 2200);
+  }
+
+  // ---- マルチプレイの映像: 画面に入ったら音なしで流し、出たら止める ----
+  var mv = document.getElementById('multiVideo');
+  var sound = document.getElementById('multiSound');
+  if (mv && sound) {
+    var stopped = false; // 画面の外に出たので止めた(人が自分で止めた場合は、勝手に再生しない)
+    var started = false;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var run = function () { var p = mv.play(); if (p) p.catch(function () {}); };
+    if (window.IntersectionObserver && !calm) new IntersectionObserver(function (list) {
+      var seenNow = list[list.length - 1].intersectionRatio >= 0.5;
+      if (seenNow && (!started || stopped)) { started = true; stopped = false; run(); }
+      else if (!seenNow && !mv.paused) { stopped = true; mv.pause(); }
+    }, { threshold: [0, 0.5] }).observe(mv);
+    sound.addEventListener('click', function () { mv.muted = false; mv.currentTime = 0; started = true; stopped = false; run(); });
+    mv.addEventListener('volumechange', function () { sound.hidden = !mv.muted; });
   }
 
   // ---- お品書き ----
